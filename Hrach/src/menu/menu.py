@@ -1,7 +1,7 @@
 from pathlib import Path
 import pygame
 
-ASSETS_DIR = Path(__file__).parent / "assets"
+ASSETS_DIR = Path(__file__).parent.parent / "assets"
 
 class Menu:
 
@@ -32,19 +32,20 @@ class Menu:
             topleft=(self.options_rect.right + 50, 400)
         )
 
-    # tlacitka - (zatím nic nedělaj)
-    def handle_event(self, event: pygame.event.Event) -> None:
+    def handle_event(self, event: pygame.event.Event) -> str | None:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             mouse_pos = event.pos
 
             if self.start_rect.collidepoint(mouse_pos):
-                pass
+                return "start"
 
             elif self.options_rect.collidepoint(mouse_pos):
-                pass
+                return "settings"
 
             elif self.exit_rect.collidepoint(mouse_pos):
-                pass
+                return "exit"
+
+        return None
 
     def update(self) -> None:
         pass
