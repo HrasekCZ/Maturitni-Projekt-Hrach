@@ -8,6 +8,7 @@ from game.game import (
     update_game,
 )
 from menu.menu import ASSETS_DIR, Menu
+from menu.fonts import load_font
 
 
 def get_screen_layout(display: pygame.Surface) -> tuple[float, int, int, tuple[int, int]]:
@@ -50,17 +51,14 @@ def draw_settings(
     check_yes: pygame.Surface,
     check_no: pygame.Surface,
     fullscreen: bool,
+    left_arrow: pygame.Surface,
+    right_arrow: pygame.Surface,
 ) -> None:
     """Vykreslí nastavení délky hry a režimu celé obrazovky."""
     screen.blit(menu.bg, (0, 0))
     title = font.render("Nastaveni", True, (0, 0, 0))
-    duration_text = font.render(
+    duration_text = load_font(20).render(
         f"Delka hry: {durations[duration_index]} s",
-        True,
-        (0, 0, 0),
-    )
-    help_text = font.render(
-        "Sipky nebo klavesy <- / -> meni delku hry",
         True,
         (0, 0, 0),
     )
@@ -71,13 +69,17 @@ def draw_settings(
         checkmark,
         checkmark.get_rect(topleft=(fullscreen_rect.right + 20, 220)),
     )
-    pygame.draw.rect(screen, (255, 255, 255), left_rect)
-    pygame.draw.rect(screen, (255, 255, 255), right_rect)
-    screen.blit(title, (320, 130))
-    screen.blit(duration_text, (300, 340))
-    screen.blit(font.render("<", True, (0, 0, 0)), (260, 338))
-    screen.blit(font.render(">", True, (0, 0, 0)), (555, 338))
-    screen.blit(help_text, (90, 430))
+
+    title_rect = title.get_rect(center=(400, 145))
+    gap_center_x = (left_rect.right + right_rect.left) // 2
+    duration_rect = duration_text.get_rect(
+        center=(gap_center_x, left_rect.centery)
+    )
+
+    screen.blit(title, title_rect)
+    screen.blit(duration_text, duration_rect)
+    screen.blit(left_arrow, left_rect)
+    screen.blit(right_arrow, right_rect)
     screen.blit(back_text, (260, 490))
 
 
@@ -94,7 +96,7 @@ def run_game() -> None:
     scene = "menu"
     game_durations = [20, 30, 45]
     duration_index = 1
-    settings_font = pygame.font.Font(None, 42)
+    settings_font = load_font(42)
     left_rect = pygame.Rect(240, 330, 60, 60)
     right_rect = pygame.Rect(535, 330, 60, 60)
     fullscreen_button = pygame.image.load(
@@ -106,6 +108,11 @@ def run_game() -> None:
     check_no = pygame.image.load(
         ASSETS_DIR / "check_no.png"
     ).convert_alpha()
+    left_arrow = pygame.transform.scale(
+        pygame.image.load(ASSETS_DIR / "arrow.png").convert_alpha(),
+        (60, 60),
+    )
+    right_arrow = pygame.transform.rotate(left_arrow, 180)
     fullscreen_rect = fullscreen_button.get_rect(topleft=(180, 220))
     checkmark_rect = check_yes.get_rect(topleft=(fullscreen_rect.right + 20, 220))
     hammer_until = 0
@@ -203,6 +210,8 @@ def run_game() -> None:
                 check_yes,
                 check_no,
                 fullscreen,
+                left_arrow,
+                right_arrow,
             )
         elif scene == "game":
             update_game(game)

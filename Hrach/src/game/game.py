@@ -3,6 +3,8 @@ import random
 
 import pygame
 
+from menu.fonts import load_font
+
 ASSETS_DIR = Path(__file__).parent.parent / "assets"
 FRAME_DURATION = 400
 
@@ -35,7 +37,7 @@ def create_game(screen: pygame.Surface) -> dict:
         "screen": screen,
         "images": images,
         "holes": holes,
-        "font": pygame.font.Font(None, 36),
+        "font": load_font(36),
         "score": 0,
         "duration": 30,
         "started_at": 0,
