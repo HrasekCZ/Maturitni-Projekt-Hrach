@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Přihlášení | Whack a Mole</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Přihlášení</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Domů</a>
+            <a href="{{ url_for('diagrams') }}">Databáze</a>
+            <a href="{{ url_for('leaderboard') }}">Výsledky</a>
+            <a href="{{ url_for('rules') }}">Pravidla</a>
+            <a href="{{ url_for('register') }}">Registrace</a>
+        </nav>
+    </header>
+    <main>
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="message-{{ category }}">{{ message }}</p>
+        {% endfor %}
+        <form method="post">
+            <label for="jmeno">Jméno</label>
+            <input id="jmeno" name="jmeno" maxlength="50" required>
+            <label for="heslo">Heslo</label>
+            <input id="heslo" name="heslo" type="password" required>
+            <button type="submit">Přihlásit se</button>
+        </form>
+    </main>
+</body>
+</html>

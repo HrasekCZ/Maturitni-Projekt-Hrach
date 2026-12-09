@@ -1,0 +1,61 @@
+body {
+    background: #f3efe6;
+    color: #24211d;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    background: #263a29;
+    color: white;
+    padding: 1rem 2rem;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+nav a {
+    color: white;
+}
+
+main {
+    margin: 2rem auto;
+    max-width: 900px;
+    padding: 0 1rem;
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 360px;
+}
+
+input,
+button {
+    font: inherit;
+    padding: 0.5rem;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border-bottom: 1px solid #aaa;
+    padding: 0.6rem;
+    text-align: left;
+}
+
+.message-error {
+    color: #9c1c1c;
+}
+
+.message-success {
+    color: #176126;
+}

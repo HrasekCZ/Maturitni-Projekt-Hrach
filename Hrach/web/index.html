@@ -1,18 +1,32 @@
-<html lang="en"></html>
+<!doctype html>
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whack-a-Mole</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Whack a Mole</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div id="app">
-        <a href="index.html">home</a>
-        <a href="index.html">diagramy</a>
-        <a href="index.html">leaderboard</a>
-        <a href="index.html">pravidla</a>
-
-
-
-
-    </div>
+    <header>
+        <h1>Whack a Mole</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Domů</a>
+            <a href="{{ url_for('diagrams') }}">Databáze</a>
+            <a href="{{ url_for('leaderboard') }}">Výsledky</a>
+            <a href="{{ url_for('rules') }}">Pravidla</a>
+            {% if session.get("user_id") %}
+                <span>Přihlášen: {{ session.get("jmeno") }}</span>
+                <a href="{{ url_for('logout') }}">Odhlásit</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Přihlášení</a>
+                <a href="{{ url_for('register') }}">Registrace</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        <h2>Vítej ve hře!</h2>
+        <p>Otestuj své reflexy a zjisti, kolik krtků dokážeš zasáhnout.</p>
+        <p>Hru spustíš příkazem <code>python main.py</code> ve složce <code>Hrach/src</code>.</p>
+    </main>
 </body>
+</html>

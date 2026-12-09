@@ -1,18 +1,53 @@
-<html lang="en"></html>
+<!doctype html>
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whack-a-Mole</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Výsledky | Whack a Mole</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div id="app">
-        <a href="index.html">home</a>
-        <a href="diagramy.html">diagramy</a>
-        <a href="leaderboard.html">leaderboard</a>
-        <a href="pravidla.html">pravidla</a>
-
-
-
-
-    </div>
+    <header>
+        <h1>Výsledková tabulka</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Domů</a>
+            <a href="{{ url_for('diagrams') }}">Databáze</a>
+            <a href="{{ url_for('leaderboard') }}">Výsledky</a>
+            <a href="{{ url_for('rules') }}">Pravidla</a>
+            {% if session.get("user_id") %}
+                <span>Přihlášen: {{ session.get("jmeno") }}</span>
+                <a href="{{ url_for('logout') }}">Odhlásit</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Přihlášení</a>
+                <a href="{{ url_for('register') }}">Registrace</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pořadí</th>
+                    <th>Hráč</th>
+                    <th>Skóre</th>
+                    <th>Délka hry</th>
+                    <th>Odehráno</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for jmeno, score, delka_hry, odehrano in scores %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ jmeno }}</td>
+                        <td>{{ score }}</td>
+                        <td>{{ delka_hry }} s</td>
+                        <td>{{ odehrano }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">Zatím nejsou uložené žádné výsledky.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
 </body>
+</html>
