@@ -1,5 +1,3 @@
-USE whack_a_mole;
-
 -- Cteni vsech uzivatelu podle jmena.
 SELECT id, jmeno, vytvoreno
 FROM uzivatel

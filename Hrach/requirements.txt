@@ -1,3 +1,2 @@
 pygame
 Flask
-mysql-connector-python

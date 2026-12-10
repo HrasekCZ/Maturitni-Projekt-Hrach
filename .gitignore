@@ -3,6 +3,12 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# SQLite runtime databases
+Hrach/database/*.db
+Hrach/database/*.db-journal
+Hrach/database/*.db-shm
+Hrach/database/*.db-wal
+
 # C extensions
 *.so
 

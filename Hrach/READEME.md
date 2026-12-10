@@ -21,7 +21,7 @@ Další plány:
 
 ## Databáze
 
-Databáze se jmenuje `whack_a_mole` a používá MySQL.
+Databáze se jmenuje `whack_a_mole` a používá SQLite 3.
 
 SQL soubory:
 
@@ -30,25 +30,34 @@ SQL soubory:
 - `database/dotazy.sql` — SELECT dotazy a příklady UPDATE a DELETE
 - `docs/diagramy/databaze_er.md` — ER diagram
 
-Spuštění vytvoření a naplnění databáze:
+Databázový soubor je `database/whack_a_mole.db`. Webová aplikace při prvním
+připojení automaticky vytvoří tabulky podle `database/tabulky.sql`.
+
+Volitelně lze vytvořit databázi a naplnit ji vzorovými daty přímo:
 
 ```text
-mysql -u <uzivatel> -p < database/tabulky.sql
-mysql -u <uzivatel> -p < database/vzory_data.sql
+sqlite3 database/whack_a_mole.db < database/tabulky.sql
+sqlite3 database/whack_a_mole.db < database/vzory_data.sql
 ```
+
+Pokud `sqlite3` CLI není dostupné, použije se stejný SQL přes Python modul
+`sqlite3`.
 
 ### Webová část
 
-Web používá Flask a stejnou MySQL databázi. Spusť jej ze složky `src`:
+Web používá Flask a stejnou SQLite databázi. Spusť jej ze složky `src`:
 
 ```text
 pip install -r ..\requirements.txt
-$env:DB_HOST = "localhost"
-$env:DB_NAME = "whack_a_mole"
-$env:DB_USER = "<uzivatel_databaze>"
-$env:DB_PASSWORD = "<heslo_databaze>"
 $env:FLASK_SECRET_KEY = "<dlouhy_nahodny_retezec>"
 python web_app.py
+```
+
+Výchozí cesta k databázi je `database/whack_a_mole.db`. Pro jinou cestu lze
+před spuštěním nastavit `DB_PATH`, například:
+
+```text
+$env:DB_PATH = "D:\data\whack_a_mole.db"
 ```
 
 

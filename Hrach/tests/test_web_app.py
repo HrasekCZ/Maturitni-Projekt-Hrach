@@ -14,7 +14,7 @@ import web_app
 
 
 class WebAppTests(unittest.TestCase):
-    """Ověří webové přihlášení a zobrazení výsledků bez MySQL serveru."""
+    """Ověří webové přihlášení a zobrazení výsledků bez externí databáze."""
 
     def setUp(self):
         web_app.app.config.update(TESTING=True, SECRET_KEY="test-secret")

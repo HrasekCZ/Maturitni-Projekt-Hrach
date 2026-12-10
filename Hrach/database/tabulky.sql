@@ -1,24 +1,19 @@
 -- Databáze projektu Whack a Mole
--- MySQL / MariaDB
+-- SQLite 3
 
-DROP DATABASE IF EXISTS whack_a_mole;
-CREATE DATABASE whack_a_mole
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_czech_ci;
-
-USE whack_a_mole;
+PRAGMA foreign_keys = ON;
 
 -- Uzivatele aplikace. heslo_hash nesmi obsahovat plaintext heslo.
-CREATE TABLE uzivatel (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS uzivatel (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     jmeno VARCHAR(50) NOT NULL UNIQUE,
     heslo_hash VARCHAR(255) NOT NULL,
     vytvoreno TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE = InnoDB;
+);
 
 -- Jedno nastaveni patri vzdy jen jednomu uzivateli (1:1).
-CREATE TABLE nastaveni (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS nastaveni (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     uzivatel_id INT NOT NULL UNIQUE,
     delka_hry SMALLINT NOT NULL DEFAULT 30,
     cela_obrazovka BOOLEAN NOT NULL DEFAULT FALSE,
@@ -29,11 +24,11 @@ CREATE TABLE nastaveni (
         REFERENCES uzivatel(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
-) ENGINE = InnoDB;
+);
 
 -- Jedna hra patri jednomu uzivateli (1:N).
-CREATE TABLE hra (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS hra (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     uzivatel_id INT NOT NULL,
     score INT NOT NULL DEFAULT 0,
     delka_hry SMALLINT NOT NULL,
@@ -47,16 +42,16 @@ CREATE TABLE hra (
         REFERENCES uzivatel(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
-) ENGINE = InnoDB;
+);
 
 -- Kategorie/tagy mohou byt prirazeny vice hrám.
-CREATE TABLE tag (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS tag (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nazev VARCHAR(50) NOT NULL UNIQUE
-) ENGINE = InnoDB;
+);
 
 -- Vazebni tabulka mezi hra a tag (M:N).
-CREATE TABLE hra_tag (
+CREATE TABLE IF NOT EXISTS hra_tag (
     hra_id INT NOT NULL,
     tag_id INT NOT NULL,
     PRIMARY KEY (hra_id, tag_id),
@@ -70,5 +65,5 @@ CREATE TABLE hra_tag (
         REFERENCES tag(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
-) ENGINE = InnoDB;
+);
 

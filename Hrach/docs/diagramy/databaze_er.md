@@ -1,4 +1,4 @@
-# ER diagram databaze Whack a Mole
+# ER diagram databaze Whack a Mole (SQLite 3)
 
 ```mermaid
 erDiagram
@@ -7,34 +7,34 @@ erDiagram
     HRA }o--o{ TAG : "hra_tag"
 
     UZIVATEL {
-        INT id PK
-        VARCHAR jmeno UK
-        VARCHAR heslo_hash
+        INTEGER id PK
+        TEXT jmeno UK
+        TEXT heslo_hash
         TIMESTAMP vytvoreno
     }
 
     Nastaveni {
-        INT id PK
-        INT uzivatel_id FK UK
+        INTEGER id PK
+        INTEGER uzivatel_id FK UK
         SMALLINT delka_hry
         BOOLEAN cela_obrazovka
     }
 
     HRA {
-        INT id PK
-        INT uzivatel_id FK
+        INTEGER id PK
+        INTEGER uzivatel_id FK
         INT score
         SMALLINT delka_hry
         TIMESTAMP odehrano
     }
 
     TAG {
-        INT id PK
-        VARCHAR nazev UK
+        INTEGER id PK
+        TEXT nazev UK
     }
 
     HRA_TAG {
-        INT hra_id PK_FK
-        INT tag_id PK_FK
+        INTEGER hra_id PK_FK
+        INTEGER tag_id PK_FK
     }
 ```
