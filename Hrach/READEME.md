@@ -11,12 +11,11 @@ Základ hry:
 - V jednu chvíli se zobrazuje max. jeden krtek.
 - Kliknutí na krtka přidá bod. Pokuď se netrefíš krtek odejde.
 - Esc = pause menu / main menu.
-- Skóre je zatím pouze pro aktuální hru; jeho uložení do databáze bude následovat.
+- Po přihlášení přes web se skóre skončené hry uloží do SQLite.
 
 Další plány:
 
 - Přidat nastavení obtížnosti a podle něj upravovat rychlost krtků.
-- Napojit ukládání výsledků na databázi.
 
 
 ## Databáze
@@ -45,13 +44,20 @@ Pokud `sqlite3` CLI není dostupné, použije se stejný SQL přes Python modul
 
 ### Webová část
 
-Web používá Flask a stejnou SQLite databázi. Spusť jej ze složky `src`:
+Při spuštění `main.py` se současně spustí Pygame hra a Flask web na
+`http://127.0.0.1:5000`. Přihlášení přes web nastaví hráče, kterému se po
+skončení hry uloží skóre do stejné SQLite databáze. Hra bez přihlášení
+funguje, ale její výsledek se neuloží.
+
+Spusť vše ze složky `src`:
 
 ```text
 pip install -r ..\requirements.txt
 $env:FLASK_SECRET_KEY = "<dlouhy_nahodny_retezec>"
-python web_app.py
+python main.py
 ```
+
+Samostatný web lze spustit příkazem `python web_app.py`.
 
 Výchozí cesta k databázi je `database/whack_a_mole.db`. Pro jinou cestu lze
 před spuštěním nastavit `DB_PATH`, například:
@@ -76,7 +82,7 @@ Hrach
     
     src
         assets
-        app.py
+        current_player.py
         main.py
         game
             game.py

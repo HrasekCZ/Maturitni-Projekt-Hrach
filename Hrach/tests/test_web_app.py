@@ -10,6 +10,11 @@ SOURCE_DIRECTORY = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SOURCE_DIRECTORY))
 os.environ.setdefault("FLASK_SECRET_KEY", "test-secret")
 
+from current_player import (
+    clear_current_player,
+    get_current_player,
+    set_current_player,
+)
 import web_app
 
 
@@ -19,6 +24,10 @@ class WebAppTests(unittest.TestCase):
     def setUp(self):
         web_app.app.config.update(TESTING=True, SECRET_KEY="test-secret")
         self.client = web_app.app.test_client()
+        clear_current_player()
+
+    def tearDown(self):
+        clear_current_player()
 
     def test_information_pages_open(self):
         for page in ("/", "/diagramy", "/pravidla", "/login", "/register"):
@@ -55,6 +64,8 @@ class WebAppTests(unittest.TestCase):
         with self.client.session_transaction() as user_session:
             self.assertEqual(user_session["user_id"], 7)
             self.assertEqual(user_session["jmeno"], "Hrac")
+        self.assertEqual(get_current_player().user_id, 7)
+        self.assertEqual(get_current_player().name, "Hrac")
 
     @patch("web_app.get_user_by_name")
     def test_invalid_password_does_not_log_in(self, get_user_by_name):
@@ -72,6 +83,18 @@ class WebAppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         with self.client.session_transaction() as user_session:
             self.assertNotIn("user_id", user_session)
+        self.assertIsNone(get_current_player())
+
+    def test_logout_clears_current_player(self):
+        with self.client.session_transaction() as user_session:
+            user_session["user_id"] = 7
+            user_session["jmeno"] = "Hrac"
+
+        set_current_player(7, "Hrac")
+        response = self.client.get("/logout")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIsNone(get_current_player())
 
     @patch(
         "web_app.get_top_scores",

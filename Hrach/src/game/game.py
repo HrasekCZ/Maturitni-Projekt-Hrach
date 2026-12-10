@@ -48,10 +48,16 @@ def create_game(screen: pygame.Surface) -> dict:
         "frame_started_at": 0,
         "clicked": False,
         "over": False,
+        "user_id": None,
+        "saved": False,
     }
 
 
-def start_game(game: dict, duration: int) -> None:
+def start_game(
+    game: dict,
+    duration: int,
+    user_id: int | None = None,
+) -> None:
     """Vynuluje skóre a spustí časovač nové hry."""
     now = pygame.time.get_ticks()
     game["score"] = 0
@@ -61,6 +67,8 @@ def start_game(game: dict, duration: int) -> None:
     game["active_hole"] = -1
     game["frames"] = []
     game["over"] = False
+    game["user_id"] = user_id
+    game["saved"] = False
 
 
 def handle_game_event(game: dict, event: pygame.event.Event) -> None:

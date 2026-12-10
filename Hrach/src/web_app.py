@@ -12,6 +12,7 @@ from flask import (
 )
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from current_player import clear_current_player, set_current_player
 from database import create_user, get_top_scores, get_user_by_name
 
 WEB_DIRECTORY = Path(__file__).resolve().parent.parent / "web"
@@ -87,6 +88,7 @@ def login():
             session.clear()
             session["user_id"] = user[0]
             session["jmeno"] = user[1]
+            set_current_player(user[0], user[1])
             return redirect(url_for("home"))
 
         flash("Neplatné jméno nebo heslo.", "error")
@@ -98,6 +100,7 @@ def login():
 def logout():
     """Odhlásí aktuálního uživatele."""
     session.clear()
+    clear_current_player()
     return redirect(url_for("home"))
 
 

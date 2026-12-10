@@ -1,5 +1,9 @@
+from threading import Thread
+
 import pygame
 
+from current_player import get_current_player
+from database import save_game
 from display import get_screen_layout, map_mouse_position, set_display_mode
 from game.game import (
     create_game,
@@ -11,6 +15,31 @@ from game.game import (
 from menu.menu import ASSETS_DIR, Menu
 from menu.settings import draw_settings
 from menu.fonts import load_font
+
+
+def start_selected_game(game: dict, duration: int) -> None:
+    """Spustí hru pro aktuálně přihlášeného hráče."""
+    current_player = get_current_player()
+    user_id = current_player.user_id if current_player else None
+    start_game(game, duration, user_id)
+
+
+def save_finished_game(game: dict) -> None:
+    """Jednou uloží skóre skončené hry přihlášeného hráče."""
+    if not game["over"] or game["saved"]:
+        return
+
+    if game["user_id"] is not None:
+        save_game(game["user_id"], game["score"], game["duration"])
+
+    game["saved"] = True
+
+
+def run_web_server() -> None:
+    """Spustí Flask server bez reloaderu, aby běžel vedle hry."""
+    from web_app import app
+
+    app.run(debug=False, use_reloader=False)
 
 
 def run_game() -> None:
@@ -75,7 +104,10 @@ def run_game() -> None:
                 if scene == "menu":
                     action = menu.handle_event(event)
                     if action == "start":
-                        start_game(game, game_durations[duration_index])
+                        start_selected_game(
+                            game,
+                            game_durations[duration_index],
+                        )
                         scene = "game"
                     elif action == "settings":
                         scene = "settings"
@@ -102,7 +134,10 @@ def run_game() -> None:
             elif scene == "menu":
                 action = menu.handle_event(event)
                 if action == "start":
-                    start_game(game, game_durations[duration_index])
+                    start_selected_game(
+                        game,
+                        game_durations[duration_index],
+                    )
                     scene = "game"
                 elif action == "settings":
                     scene = "settings"
@@ -146,6 +181,7 @@ def run_game() -> None:
         elif scene == "game":
             update_game(game)
             draw_game(game)
+            save_finished_game(game)
 
         mouse_position = map_mouse_position(pygame.mouse.get_pos(), display)
         hammer = (
@@ -166,4 +202,6 @@ def run_game() -> None:
 
 
 if __name__ == "__main__":
+    web_server = Thread(target=run_web_server, daemon=True)
+    web_server.start()
     run_game()
